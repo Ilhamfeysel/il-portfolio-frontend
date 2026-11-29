@@ -1,247 +1,478 @@
+/* ====================================
+   SHARED PROJECT VISUALS
+==================================== */
 
 .visual {
-    height: 210px;
-    padding: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  
-  .visual-jobs {
-    background: linear-gradient(135deg, #e9d4e5, #f7e5e7);
-  }
-  
-  .visual-health {
-    background: linear-gradient(135deg, #dcece7, #f0e9df);
-  }
-  
-  .visual-learning {
-    background: linear-gradient(135deg, #e1daf2, #f3dce7);
-  }
-  
-  .mini-window {
-    width: 100%;
-    max-width: 340px;
-    background: #fffdfc;
-    border: 1px solid rgba(70, 40, 50, 0.08);
-    border-radius: 12px;
-    box-shadow: 0 12px 30px rgba(70, 40, 50, 0.12);
-    overflow: hidden;
-    transform: rotate(-2deg);
-    transition: transform 0.4s ease;
-  }
-  
-  .project-card:hover .mini-window {
-    transform: rotate(0deg) scale(1.04);
-  }
-  
-  .mini-window-top {
-    height: 32px;
-    padding: 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid #f1e9e7;
-    color: #8d777b;
-    font-size: 10px;
-  }
-  
-  .mini-dots {
-    color: #c98ca0;
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-  
-  .mini-kanban {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.visual-jobs {
+  background: linear-gradient(135deg, #e9d4e5, #f7e5e7);
+}
+
+.visual-health {
+  background: linear-gradient(135deg, #dcece7, #f0e9df);
+}
+
+.visual-learning {
+  background: linear-gradient(135deg, #e1daf2, #f3dce7);
+}
+
+.visual-portfolio {
+  background: linear-gradient(135deg, #f1dce5, #f8ece5);
+}
+
+/* ====================================
+   SHARED MINI WINDOW
+==================================== */
+
+.mini-window {
+  width: 100%;
+  max-width: 340px;
+
+  background: #fffdfc;
+  border: 1px solid rgba(70, 40, 50, 0.08);
+  border-radius: 12px;
+
+  box-shadow: 0 12px 30px rgba(70, 40, 50, 0.12);
+
+  overflow: hidden;
+  transform: rotate(-2deg);
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .mini-window {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.mini-window-top {
+  height: 32px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border-bottom: 1px solid #f1e9e7;
+  color: #8d777b;
+  font-size: 10px;
+}
+
+.mini-dots {
+  color: #c98ca0;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ====================================
+   JOB APPLICATION TRACKER
+==================================== */
+
+.mini-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  padding: 12px;
+}
+
+.mini-column {
+  min-width: 0;
+  padding: 7px;
+  background: #faf5f5;
+  border-radius: 6px;
+}
+
+.mini-column > strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 9px;
+  color: #634653;
+}
+
+.mini-task {
+  margin-bottom: 6px;
+  padding: 7px 5px;
+
+  background: white;
+  border-radius: 5px;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.mini-task span,
+.mini-task small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.mini-task span {
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.mini-task small {
+  margin-top: 4px;
+  color: #9c898d;
+  font-size: 7px;
+}
+
+.mini-success {
+  background: #e8f5eb;
+}
+
+/* ====================================
+   SHARED HEALTHCARE AND LEARNING STYLES
+==================================== */
+
+.mini-health-content,
+.mini-learning-content {
+  padding: 12px 16px;
+}
+
+.mini-health-heading,
+.mini-learning-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mini-health-heading strong,
+.mini-learning-heading strong {
+  display: block;
+  font-size: 12px;
+}
+
+.mini-pill {
+  padding: 4px 7px;
+
+  background: #e7f2ed;
+  border-radius: 20px;
+  color: #487565;
+
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+/* ====================================
+   HEALTHCARE APPOINTMENT SYSTEM
+==================================== */
+
+.mini-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+}
+
+.mini-day-label {
+  color: #8c9993;
+  font-size: 8px;
+}
+
+.mini-date {
+  padding: 3px;
+  border-radius: 4px;
+  color: #57655e;
+  font-size: 8px;
+}
+
+.mini-booked {
+  background: #a7cabb;
+  color: #254c3c;
+}
+
+.mini-appointment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 9px;
+  padding: 8px;
+
+  background: #edf6f1;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.mini-appointment strong {
+  margin-left: auto;
+}
+
+.mini-appointment-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #69a78b;
+}
+
+/* ====================================
+   KLARR LEARNING PLATFORM
+==================================== */
+
+.mini-learning-heading small {
+  display: block;
+  margin-bottom: 3px;
+  color: #a17b9e;
+  font-size: 8px;
+}
+
+.mini-learning-heading .mini-pill {
+  background: #f4e3f0;
+  color: #a7435b;
+}
+
+.mini-quiz {
+  padding: 10px;
+  background: #faf6fc;
+  border-radius: 8px;
+}
+
+.mini-quiz > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #a17b9e;
+  font-size: 8px;
+}
+
+.mini-quiz > strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+}
+
+.mini-answer {
+  margin-top: 4px;
+  padding: 5px 7px;
+
+  border: 1px solid #eee5f1;
+  border-radius: 5px;
+  background: white;
+
+  font-size: 8px;
+}
+
+.mini-selected {
+  border-color: #b988c2;
+  background: #f1e2f5;
+  color: #7b4285;
+}
+
+.mini-progress {
+  height: 4px;
+  margin-top: 9px;
+
+  background: #eee5f1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mini-progress span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: #b988c2;
+}
+
+/* ====================================
+   AI-POWERED DEVELOPER PORTFOLIO
+==================================== */
+
+.mini-portfolio-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+/* Portfolio introduction */
+
+.mini-portfolio-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 6px;
+}
+
+.mini-portfolio-profile > small {
+  color: #9c898d;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.mini-portfolio-name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #a7435b;
+}
+
+.mini-portfolio-role {
+  color: #634653;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mini-portfolio-description {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  width: 100%;
+  margin: 3px 0;
+}
+
+.mini-portfolio-description span {
+  display: block;
+  width: 95%;
+  height: 3px;
+
+  background: #e9dce1;
+  border-radius: 10px;
+}
+
+.mini-portfolio-description span:nth-child(2) {
+  width: 80%;
+}
+
+.mini-portfolio-description span:nth-child(3) {
+  width: 60%;
+}
+
+.mini-cv-button {
+  padding: 6px 9px;
+
+  background: #a7435b;
+  border-radius: 5px;
+  color: white;
+
+  font-size: 8px;
+  font-weight: 500;
+}
+
+/* AI assistant */
+
+.mini-ai-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+  padding: 7px;
+
+  background: #fffafd;
+  border: 1px solid #e7d4dc;
+  border-radius: 8px;
+}
+
+.mini-ai-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding-bottom: 5px;
+  border-bottom: 1px solid #f1e5eb;
+
+  color: #a7435b;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.mini-ai-status {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+
+  background: #69a78b;
+  border-radius: 50%;
+}
+
+.mini-ai-message,
+.mini-user-message {
+  padding: 5px 6px;
+  border-radius: 5px;
+
+  font-size: 8px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.mini-ai-message {
+  align-self: flex-start;
+  background: #f3e7ed;
+  color: #634653;
+}
+
+.mini-user-message {
+  align-self: flex-end;
+  background: #a7435b;
+  color: white;
+}
+
+.mini-ai-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+
+  padding: 4px 6px;
+
+  background: white;
+  border: 1px solid #e7d4dc;
+  border-radius: 5px;
+
+  color: #9c898d;
+  font-size: 7px;
+}
+
+.mini-ai-input strong {
+  color: #a7435b;
+  font-size: 11px;
+}
+
+/* ====================================
+   RESPONSIVE - MOBILE
+==================================== */
+
+@media (max-width: 600px) {
+  .visual {
     padding: 12px;
   }
-  
-  .mini-column {
-    min-width: 0;
-    padding: 7px;
-    background: #faf5f5;
-    border-radius: 6px;
-  }
-  
-  .mini-column > strong {
-    display: block;
-    margin-bottom: 7px;
-    font-size: 9px;
-    color: #634653;
-  }
-  
-  .mini-task {
-    margin-bottom: 6px;
-    padding: 7px 5px;
-    background: white;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-  }
-  
-  .mini-task span,
-  .mini-task small {
-    display: block;
-    overflow-wrap: anywhere;
-  }
-  
-  .mini-task span {
-    font-size: 8px;
-    font-weight: 600;
-  }
-  
-  .mini-task small {
-    margin-top: 4px;
-    color: #9c898d;
-    font-size: 7px;
-  }
-  
-  .mini-success {
-    background: #e8f5eb;
-  }
-  
-  .mini-health-content,
-  .mini-learning-content {
-    padding: 12px 16px;
-  }
-  
-  .mini-health-heading,
-  .mini-learning-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+
+  .mini-portfolio-content {
     gap: 8px;
-    margin-bottom: 10px;
-  }
-  
-  .mini-health-heading strong,
-  .mini-learning-heading strong {
-    display: block;
-    font-size: 12px;
-  }
-  
-  .mini-pill {
-    padding: 4px 7px;
-    background: #e7f2ed;
-    border-radius: 20px;
-    color: #487565;
-    font-size: 8px;
-    white-space: nowrap;
-  }
-  
-  .mini-calendar {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 3px;
-    text-align: center;
-  }
-  
-  .mini-day-label {
-    color: #8c9993;
-    font-size: 8px;
-  }
-  
-  .mini-date {
-    padding: 3px;
-    border-radius: 4px;
-    color: #57655e;
-    font-size: 8px;
-  }
-  
-  .mini-booked {
-    background: #a7cabb;
-    color: #254c3c;
-  }
-  
-  .mini-appointment {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 9px;
-    padding: 8px;
-    background: #edf6f1;
-    border-radius: 6px;
-    font-size: 9px;
-  }
-  
-  .mini-appointment strong {
-    margin-left: auto;
-  }
-  
-  .mini-appointment-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #69a78b;
-  }
-  
-  .mini-learning-heading small {
-    display: block;
-    margin-bottom: 3px;
-    color: #a17b9e;
-    font-size: 8px;
-  }
-  
-  .mini-learning-heading .mini-pill {
-    background: #f4e3f0;
-    color: #a7435b;
-  }
-  
-  .mini-quiz {
     padding: 10px;
-    background: #faf6fc;
-    border-radius: 8px;
   }
-  
-  .mini-quiz > span {
-    display: block;
-    margin-bottom: 5px;
-    color: #a17b9e;
-    font-size: 8px;
+
+  .mini-portfolio-name {
+    font-size: 18px;
   }
-  
-  .mini-quiz > strong {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 10px;
+}
+
+/* ====================================
+   ACCESSIBILITY - REDUCED MOTION
+==================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-window {
+    transition: none;
   }
-  
-  .mini-answer {
-    margin-top: 4px;
-    padding: 5px 7px;
-    border: 1px solid #eee5f1;
-    border-radius: 5px;
-    background: white;
-    font-size: 8px;
+
+  .project-card:hover .mini-window {
+    transform: rotate(-2deg);
   }
-  
-  .mini-selected {
-    border-color: #b988c2;
-    background: #f1e2f5;
-    color: #7b4285;
-  }
-  
-  .mini-progress {
-    height: 4px;
-    margin-top: 9px;
-    background: #eee5f1;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  
-  .mini-progress span {
-    display: block;
-    width: 35%;
-    height: 100%;
-    background: #b988c2;
-  }
-  
-  @media (prefers-reduced-motion: reduce) {
-    .mini-window {
-      transition: none;
-    }
-  }
-  
+}

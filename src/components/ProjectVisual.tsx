@@ -1,4 +1,3 @@
-
 import "./ProjectVisual.css";
 
 type ProjectVisualProps = {
@@ -135,6 +134,72 @@ function ProjectVisual({ projectId }: ProjectVisualProps) {
   }
 
   return null;
+
+  if (projectId === 4) {
+    return (
+      <div
+        className="visual visual-portfolio"
+        aria-label="AI-powered portfolio illustration"
+      >
+        <div className="mini-window">
+          <div className="mini-window-top">
+            <span className="mini-dots">● ● ●</span>
+            <span>Developer Portfolio</span>
+          </div>
+  
+          <div className="mini-portfolio-content">
+            {/* Portfolio introduction */}
+            <div className="mini-portfolio-profile">
+              <small>HI, I'M</small>
+  
+              <strong className="mini-portfolio-name">
+                Ilham Feysel
+              </strong>
+  
+              <span className="mini-portfolio-role">
+                Full-Stack Software Developer
+              </span>
+  
+              <div className="mini-portfolio-description">
+                <span />
+                <span />
+                <span />
+              </div>
+  
+              <span className="mini-cv-button">
+                ↓ Download CV
+              </span>
+            </div>
+  
+            {/* AI Assistant */}
+            <div className="mini-ai-chat">
+              <div className="mini-ai-header">
+                <span className="mini-ai-status" />
+                AI Assistant
+              </div>
+  
+              <div className="mini-ai-message">
+                Hi! Ask me anything about Ilham.
+              </div>
+  
+              <div className="mini-user-message">
+                What does she build?
+              </div>
+  
+              <div className="mini-ai-message">
+                Full-stack applications and AI-powered solutions!
+              </div>
+  
+              <div className="mini-ai-input">
+                <span>Ask a question...</span>
+                <strong>↑</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 }
 
 export default ProjectVisual;
