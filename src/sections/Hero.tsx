@@ -36,24 +36,27 @@ function Hero() {
         </motion.h1>
 
         {/* Job title */}
-        <motion.h2
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.6 }}
-        >
-          Java Full-Stack Developer
-        </motion.h2>
+<motion.h2
+  initial={{ opacity: 0, y: 15 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ delay: 0.45, duration: 0.6 }}
+>
+  Full-Stack Software Developer
+</motion.h2>
 
-        {/* Description */}
-        <motion.p
-          className="hero-description"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.7 }}
-        >
-          I build practical web applications that solve real problems,
-          with a focus on clean, scalable and user-friendly solutions.
-        </motion.p>
+{/* Description */}
+<motion.p
+  className="hero-description"
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 0.6, duration: 0.7 }}
+>
+  Driven by curiosity and a passion for problem solving,
+  I build meaningful software, explore new technologies
+  and turn challenges into opportunities.
+</motion.p>
+
+       
 
         {/* Social media icons */}
         <motion.div
