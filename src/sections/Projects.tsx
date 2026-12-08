@@ -28,21 +28,18 @@ function Projects() {
         </div>
 
         <p className="section-description">
-          A selection of projects that showcase my experience in
-          full-stack development.
+          A selection of projects that showcase my experience
+          in full-stack development.
         </p>
       </div>
 
       <div className="projects-grid">
         {projects.map((project, index) => (
           <ProjectCard
-          key={project.id}
-          id={project.id}
-          title={project.title}
-          description={project.description}
-          technologies={project.technologies}
-          index={index}
-        />
+            key={project.id}
+            project={project}
+            index={index}
+          />
         ))}
       </div>
     </section>
