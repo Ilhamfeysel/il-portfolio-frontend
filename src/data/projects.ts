@@ -20,12 +20,15 @@ export const projects: Project[] = [
     slug: "job-application-tracker",
     title: "Job Application Tracker",
     description:
-      "Track job applications, organize opportunities and manage the job-search process.",
+      "A full-stack application for organizing job applications, tracking recruitment progress through an interactive Kanban board and managing supporting documents, with JWT-based authentication and user-specific data access.",
     technologies: [
       "Java",
       "Spring Boot",
       "React",
+      "JavaScript",
       "MongoDB",
+      "Spring Security",
+      "JWT",
     ],
   },
   {
@@ -33,7 +36,7 @@ export const projects: Project[] = [
     slug: "healthcare-appointment-system",
     title: "Healthcare Appointment System",
     description:
-      "A full-stack system for managing appointments, patients and healthcare workflows.",
+      "A collaborative healthcare appointment application featuring caregiver availability management, user registration and appointment interfaces, built with Java, Spring Boot, React and MongoDB.",
     technologies: [
       "Java",
       "Spring Boot",
@@ -46,10 +49,11 @@ export const projects: Project[] = [
     slug: "klarr",
     title: "Klarr 2.0",
     description:
-      "A full-stack learning platform I contributed to during my internship.",
+      "A full-stack learning platform I contributed to during my internship, featuring course management, quizzes, student classes and personalized learning activities.",
     technologies: [
       "Next.js",
       "Node.js",
+      "Express.js",
       "MongoDB",
       "Docker",
     ],

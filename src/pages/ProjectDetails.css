@@ -329,3 +329,339 @@
       transition: none;
     }
   }
+
+  /* ====================================
+   FULL-WIDTH PROJECT SHOWCASE
+==================================== */
+
+.case-study-visual {
+  height: auto;
+  margin-bottom: 55px;
+}
+
+.case-study-visual .visual {
+  height: auto;
+  padding: clamp(12px, 2.5vw, 28px);
+}
+
+.case-study-visual .mini-window {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: 14px;
+  transform: none;
+}
+
+/* Browser window header */
+
+.case-study-visual .mini-window-top {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 13px;
+  gap: 16px;
+}
+
+.case-study-visual .mini-dots {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+/* ====================================
+   AI PORTFOLIO SHOWCASE
+==================================== */
+
+.case-study-visual .mini-portfolio-content {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(20px, 4vw, 48px);
+  min-height: 340px;
+  box-sizing: border-box;
+}
+
+.case-study-visual .mini-portfolio-profile {
+  gap: 14px;
+}
+
+.case-study-visual .mini-portfolio-profile > small {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.case-study-visual .mini-portfolio-name {
+  font-size: clamp(30px, 4vw, 48px);
+}
+
+.case-study-visual .mini-portfolio-role {
+  font-size: clamp(14px, 1.8vw, 20px);
+}
+
+.case-study-visual .mini-portfolio-description {
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.case-study-visual .mini-portfolio-description span {
+  height: 6px;
+}
+
+.case-study-visual .mini-cv-button {
+  padding: 12px 20px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* AI assistant preview */
+
+.case-study-visual .mini-ai-chat {
+  gap: 12px;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.case-study-visual .mini-ai-header {
+  gap: 10px;
+  padding-bottom: 12px;
+  font-size: 16px;
+}
+
+.case-study-visual .mini-ai-status {
+  width: 9px;
+  height: 9px;
+}
+
+.case-study-visual .mini-ai-message,
+.case-study-visual .mini-user-message {
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+
+.case-study-visual .mini-ai-input {
+  padding: 10px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.case-study-visual .mini-ai-input strong {
+  font-size: 18px;
+}
+
+/* ====================================
+   JOB APPLICATION TRACKER SHOWCASE
+==================================== */
+
+.case-study-visual .mini-kanban {
+  gap: 16px;
+  padding: 24px;
+  min-height: 300px;
+  box-sizing: border-box;
+}
+
+.case-study-visual .mini-column {
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.case-study-visual .mini-column > strong {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.case-study-visual .mini-task {
+  padding: 16px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
+.case-study-visual .mini-task span {
+  font-size: 14px;
+}
+
+.case-study-visual .mini-task small {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* ====================================
+   HEALTHCARE & LEARNING SHOWCASES
+==================================== */
+
+.case-study-visual .mini-health-content,
+.case-study-visual .mini-learning-content {
+  padding: 28px;
+}
+
+.case-study-visual .mini-health-heading,
+.case-study-visual .mini-learning-heading {
+  margin-bottom: 20px;
+}
+
+.case-study-visual .mini-health-heading strong,
+.case-study-visual .mini-learning-heading strong {
+  font-size: 22px;
+}
+
+.case-study-visual .mini-pill {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+/* Healthcare calendar */
+
+.case-study-visual .mini-calendar {
+  gap: 8px;
+}
+
+.case-study-visual .mini-day-label {
+  font-size: 13px;
+}
+
+.case-study-visual .mini-date {
+  padding: 12px 4px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+
+.case-study-visual .mini-appointment {
+  margin-top: 20px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+/* Learning platform */
+
+.case-study-visual .mini-learning-heading small {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.case-study-visual .mini-quiz {
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.case-study-visual .mini-quiz > span {
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.case-study-visual .mini-quiz > strong {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.case-study-visual .mini-answer {
+  margin-top: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.case-study-visual .mini-progress {
+  height: 7px;
+  margin-top: 20px;
+}
+
+/* ====================================
+   MOBILE SHOWCASE
+==================================== */
+
+@media (max-width: 600px) {
+  .case-study-visual {
+    height: auto;
+    margin-bottom: 30px;
+  }
+
+  .case-study-visual .visual {
+    padding: 10px;
+  }
+
+  .case-study-visual .mini-window-top {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .case-study-visual .mini-portfolio-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+    min-height: 0;
+  }
+
+  .case-study-visual .mini-portfolio-name {
+    font-size: 32px;
+  }
+
+  .case-study-visual .mini-ai-chat {
+    padding: 12px;
+  }
+
+  .case-study-visual .mini-kanban {
+    gap: 6px;
+    padding: 10px;
+    min-height: 220px;
+  }
+
+  .case-study-visual .mini-column {
+    padding: 6px;
+  }
+
+  .case-study-visual .mini-column > strong {
+    font-size: 11px;
+  }
+
+  .case-study-visual .mini-task {
+    padding: 8px 5px;
+  }
+
+  .case-study-visual .mini-task span {
+    font-size: 10px;
+  }
+
+  .case-study-visual .mini-task small {
+    font-size: 9px;
+  }
+
+  .case-study-visual .mini-health-content,
+  .case-study-visual .mini-learning-content {
+    padding: 14px;
+  }
+
+  .case-study-visual .mini-health-heading strong,
+  .case-study-visual .mini-learning-heading strong {
+    font-size: 16px;
+  }
+
+  .case-study-visual .mini-pill {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .case-study-visual .mini-calendar {
+    gap: 4px;
+  }
+
+  .case-study-visual .mini-date {
+    padding: 8px 2px;
+    font-size: 12px;
+  }
+
+  .case-study-visual .mini-appointment {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .case-study-visual .mini-quiz {
+    padding: 14px;
+  }
+
+  .case-study-visual .mini-quiz > strong {
+    font-size: 15px;
+  }
+
+  .case-study-visual .mini-answer {
+    font-size: 12px;
+  }
+}
