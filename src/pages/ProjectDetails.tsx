@@ -4,6 +4,8 @@ import { caseStudies } from "../data/caseStudies";
 import ProjectVisual from "../components/ProjectVisual";
 import "./ProjectDetails.css";
 import ProjectArchitecture from "../components/ProjectArchitecture";
+import TechnicalDeepDive from "../components/TechnicalDeepDive";
+import { technicalDetails } from "../data/technicalDetails";
 
 function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>();
@@ -14,6 +16,10 @@ function ProjectDetails() {
 
   const caseStudy = caseStudies.find(
     (study) => study.projectId === project?.id
+  );
+
+  const projectTechnicalDetails = technicalDetails.find(
+    (details) => details.projectId === project?.id
   );
 
   if (!project || !caseStudy) {
@@ -73,22 +79,28 @@ function ProjectDetails() {
         <ProjectVisual projectId={project.id} />
       </div>
 
-      <section className="case-study-section">
-        <span className="case-study-number">01</span>
-        <h2>Project Overview</h2>
+      
+<section className="case-study-section">
+  <span className="case-study-number">03</span>
 
-        <p>{caseStudy.overview}</p>
+  <h2>Technical Architecture</h2>
 
-        <h3>The Problem</h3>
-        <p>{caseStudy.problem}</p>
+  <p>{caseStudy.architecture}</p>
 
-        <h3>Target Users</h3>
-        <ul>
-          {caseStudy.targetUsers.map((user) => (
-            <li key={user}>{user}</li>
-          ))}
-        </ul>
-      </section>
+  {caseStudy.architectureDiagram && (
+    <ProjectArchitecture
+      architecture={caseStudy.architectureDiagram}
+    />
+  )}
+
+  {projectTechnicalDetails && (
+    <TechnicalDeepDive
+      key={project.id}
+      details={projectTechnicalDetails}
+    />
+  )}
+</section>
+
 
       <section className="case-study-section">
         <span className="case-study-number">02</span>

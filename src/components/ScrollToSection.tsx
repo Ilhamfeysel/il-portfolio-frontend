@@ -1,31 +1,42 @@
+
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 function ScrollToSection() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const frame = requestAnimationFrame(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const frame = requestAnimationFrame(() => {
+      if (hash) {
         const element = document.getElementById(
           hash.substring(1)
         );
 
-        element?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
+        if (element) {
+          element.scrollIntoView({
+            behavior: prefersReducedMotion
+              ? "instant"
+              : "smooth",
+            block: "start",
+          });
+        }
+
+        return;
+      }
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
       });
-
-      return () => cancelAnimationFrame(frame);
-    }
-
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant",
     });
-  }, [pathname, hash]);
+
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash, key]);
 
   return null;
 }
