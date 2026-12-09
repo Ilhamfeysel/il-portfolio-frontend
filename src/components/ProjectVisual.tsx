@@ -133,8 +133,6 @@ function ProjectVisual({ projectId }: ProjectVisualProps) {
     );
   }
 
-  return null;
-
   if (projectId === 4) {
     return (
       <div
@@ -200,6 +198,7 @@ function ProjectVisual({ projectId }: ProjectVisualProps) {
       </div>
     );
   }
+  return null;
 }
 
 export default ProjectVisual;

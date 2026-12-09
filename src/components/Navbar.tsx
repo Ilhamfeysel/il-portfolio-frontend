@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { HiMenu, HiX } from "react-icons/hi";
 import "./Navbar.css";
 
@@ -20,8 +20,8 @@ function Navbar({ onOpenCVModal }: NavbarProps) {
   return (
     <header className="navbar">
       {/* Animated logo */}
-      <a
-        href="#home"
+      <Link
+        to="/#home"
         className="navbar-logo"
         aria-label="Ilham Feysel - Home"
         onClick={closeMenu}
@@ -32,7 +32,7 @@ function Navbar({ onOpenCVModal }: NavbarProps) {
         <span className="logo-text">
           IF<span className="logo-dot">.</span>
         </span>
-      </a>
+      </Link>
 
       {/* Mobile menu button */}
       <button
@@ -49,24 +49,26 @@ function Navbar({ onOpenCVModal }: NavbarProps) {
       {/* Navigation */}
       <nav
         id="main-navigation"
-        className={`navbar-links ${menuOpen ? "navbar-links-open" : ""}`}
+        className={`navbar-links ${
+          menuOpen ? "navbar-links-open" : ""
+        }`}
         aria-label="Main navigation"
       >
-        <a href="#research" onClick={closeMenu}>
+        <Link to="/#research" onClick={closeMenu}>
           Research
-        </a>
+        </Link>
 
-        <a href="#projects" onClick={closeMenu}>
+        <Link to="/#projects" onClick={closeMenu}>
           Projects
-        </a>
+        </Link>
 
-        <a href="#skills" onClick={closeMenu}>
+        <Link to="/#skills" onClick={closeMenu}>
           Skills
-        </a>
+        </Link>
 
-        <a href="#contact" onClick={closeMenu}>
+        <Link to="/#contact" onClick={closeMenu}>
           Contact
-        </a>
+        </Link>
 
         {/* CV button inside mobile menu */}
         <button
@@ -91,5 +93,3 @@ function Navbar({ onOpenCVModal }: NavbarProps) {
 }
 
 export default Navbar;
-
-

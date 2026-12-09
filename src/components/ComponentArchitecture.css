@@ -1,0 +1,332 @@
+
+/* Component Architecture */
+
+.component-architecture {
+    width: 100%;
+    min-width: 0;
+  }
+  
+  /* Header */
+  
+  .component-architecture-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .technical-deep-dive .component-architecture-header p {
+    flex: 1 1 240px;
+    margin: 0;
+  }
+  
+  .architecture-reset {
+    padding: 8px 12px;
+    border: 1px solid #e8dce2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #a7435b;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .architecture-reset:hover {
+    background: #f5ebef;
+  }
+  
+  /* Architecture layers */
+  
+  .architecture-layer-map {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid #e8dce2;
+    border-radius: 12px;
+    background: #fcf8f7;
+  }
+  
+  .architecture-layer-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .architecture-layer-label {
+    color: #76636d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  
+  .architecture-layer-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  /* Selectable component nodes */
+  
+  .architecture-component-node {
+    flex: 0 1 auto;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  
+  .architecture-component-node:hover {
+    border-color: #c7869d;
+  }
+  
+  .architecture-component-node.is-selected {
+    border-color: #a7435b;
+    background: #a7435b;
+    color: #ffffff;
+  }
+  
+  .architecture-component-node.is-connected {
+    border-color: #c7869d;
+  }
+  
+  .architecture-component-node.is-dimmed {
+    background: #f2efef;
+    color: #80747b;
+  }
+  
+  .architecture-component-node.is-dimmed:hover {
+    background: #f3e5eb;
+    color: #a7435b;
+  }
+  
+  /* Selected component */
+  
+  .architecture-selection {
+    margin-top: 20px;
+    padding: 24px;
+    border: 1px solid #e8dce2;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  
+  .architecture-selection-header {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ece2e7;
+  }
+  
+  .technical-deep-dive .architecture-selection-header h4 {
+    margin: 12px 0 8px;
+    color: #a7435b;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+  
+  .technical-deep-dive .architecture-selection-header p {
+    margin-bottom: 0;
+  }
+  
+  /* Incoming and outgoing relationships */
+  
+  .architecture-relationship-group {
+    margin-top: 24px;
+  }
+  
+  .technical-deep-dive .architecture-relationship-group h5 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .architecture-relationship {
+    margin-bottom: 10px;
+    padding: 16px;
+    border: 1px solid #ece2e7;
+    border-radius: 10px;
+    background: #fcf8fa;
+  }
+  
+  .architecture-relationship-path {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .architecture-relationship-path button,
+  .architecture-relationship-path strong {
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  
+  .architecture-relationship-path button {
+    border: 1px solid #e8dce2;
+    background: #ffffff;
+    color: #382c34;
+    cursor: pointer;
+  }
+  
+  .architecture-relationship-path button:hover {
+    border-color: #a7435b;
+    color: #a7435b;
+  }
+  
+  .architecture-relationship-path strong {
+    background: #a7435b;
+    color: #ffffff;
+  }
+  
+  .architecture-relationship-path > span {
+    color: #a7435b;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .technical-deep-dive .architecture-relationship p {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  
+  /* Legend */
+  
+  .architecture-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  
+  .architecture-map-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #76636d;
+    font-size: 11px;
+  }
+  
+  .architecture-map-legend i {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+  }
+  
+  .legend-selected {
+    background: #a7435b;
+  }
+  
+  .legend-connected {
+    border: 2px solid #c7869d;
+    background: #f4e3ec;
+  }
+  
+  .technical-deep-dive .architecture-map-note {
+    margin: 14px 0 0;
+    color: #76636d;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  
+  /* Accessibility */
+  
+  .component-architecture button:focus-visible {
+    outline: 2px solid #a7435b;
+    outline-offset: 3px;
+  }
+  
+  /* Tablet */
+  
+  @media (max-width: 900px) {
+    .architecture-layer-map {
+      padding: 16px;
+    }
+  
+    .architecture-selection {
+      padding: 18px;
+    }
+  }
+  
+  /* Mobile */
+  
+  @media (max-width: 600px) {
+    .architecture-layer-map {
+      padding: 12px;
+      gap: 16px;
+    }
+  
+    .architecture-layer-nodes {
+      gap: 8px;
+    }
+  
+    .architecture-component-node {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 11px;
+    }
+  
+    .architecture-selection {
+      padding: 12px;
+    }
+  
+    .architecture-relationship {
+      padding: 12px;
+    }
+  
+    .architecture-relationship-path {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+  
+    .architecture-relationship-path button,
+    .architecture-relationship-path strong {
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
+  
+    .architecture-relationship-path > span {
+      align-self: center;
+      transform: rotate(90deg);
+    }
+  
+    .architecture-map-legend {
+      gap: 12px;
+    }
+  
+    .technical-deep-dive .architecture-selection-header h4 {
+      font-size: 16px;
+    }
+  }
+  
+  /* Reduced motion */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .architecture-component-node {
+      transition: none;
+    }
+  }
+  

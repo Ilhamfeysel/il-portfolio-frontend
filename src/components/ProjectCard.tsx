@@ -1,21 +1,16 @@
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import ProjectVisual from "./ProjectVisual";
+import type { Project } from "../types/project";
 
 type ProjectCardProps = {
-  id: number;
-  title: string;
-  description: string;
-  technologies: string[];
+  project: Project;
   index: number;
 };
 
-function ProjectCard({
-    id,
-  title,
-  description,
-  technologies,
-  index,
-}: ProjectCardProps) {
+function ProjectCard({ project, index }: ProjectCardProps) {
+  const { id, slug, title, description, technologies } = project;
+
   return (
     <motion.article
       className="project-card"
@@ -30,8 +25,8 @@ function ProjectCard({
       whileHover={{ y: -6 }}
     >
       <div className="project-image">
-  <ProjectVisual projectId={id} />
-</div>
+        <ProjectVisual projectId={id} />
+      </div>
 
       <div className="project-content">
         <h3>{title}</h3>
@@ -44,9 +39,12 @@ function ProjectCard({
           ))}
         </div>
 
-        <a href="#" className="project-link">
+        <Link
+          to={`/projects/${slug}`}
+          className="project-link"
+        >
           View case study <span>→</span>
-        </a>
+        </Link>
       </div>
     </motion.article>
   );
