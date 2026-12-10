@@ -1,0 +1,214 @@
+
+.research-references {
+    margin: 60px 0;
+    scroll-margin-top: 100px;
+  }
+  
+  .research-references-details {
+    background: #fffaf7;
+    border: 1px solid #eadce1;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  
+  /* Expandable header */
+  
+  .research-references-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 26px;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease;
+  }
+  
+  .research-references-summary::-webkit-details-marker {
+    display: none;
+  }
+  
+  .research-references-summary:hover {
+    background: #f9eff3;
+  }
+  
+  .research-references-icon {
+    color: #a7435b;
+    flex-shrink: 0;
+  }
+  
+  .research-references-heading {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .research-references-heading h2 {
+    margin: 0 0 6px;
+    color: #30272b;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  
+  .research-references-heading p {
+    margin: 0;
+    color: #786b70;
+    font-size: 0.85rem;
+  }
+  
+  .research-references-chevron {
+    color: #a7435b;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  
+  .research-references-details[open]
+    .research-references-chevron {
+    transform: rotate(180deg);
+  }
+  
+  .research-references-details[open]
+    .research-references-summary {
+    border-bottom: 1px solid #eadce1;
+  }
+  
+  /* Reference list */
+  
+  .research-references-list {
+    margin: 0;
+    padding: 8px 26px 26px;
+    list-style: none;
+  }
+  
+  .research-reference-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid #eadce1;
+  }
+  
+  .research-reference-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  
+  .research-reference-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #f3e5eb;
+    color: #a7435b;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  
+  .research-reference-content {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .research-reference-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: #786b70;
+    font-size: 0.78rem;
+  }
+  
+  .research-reference-content h3 {
+    margin: 0 0 8px;
+    color: #30272b;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  
+  .research-reference-note {
+    margin: 0 0 12px;
+    color: #786b70;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+  
+  .research-reference-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #a7435b;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  
+  .research-reference-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  
+  .research-references-summary:focus-visible {
+    outline: 2px solid #a7435b;
+    outline-offset: -4px;
+  }
+  
+  .research-reference-link:focus-visible {
+    outline: 2px solid #a7435b;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+  
+  /* Responsive layout */
+  
+  @media (max-width: 600px) {
+    .research-references {
+      margin: 40px 0;
+    }
+  
+    .research-references-details {
+      border-radius: 12px;
+    }
+  
+    .research-references-summary {
+      padding: 18px 16px;
+      gap: 12px;
+    }
+  
+    .research-references-heading h2 {
+      font-size: 1.1rem;
+    }
+  
+    .research-references-heading p {
+      font-size: 0.78rem;
+    }
+  
+    .research-references-list {
+      padding: 4px 16px 20px;
+    }
+  
+    .research-reference-item {
+      gap: 12px;
+      padding: 18px 0;
+    }
+  
+    .research-reference-number {
+      width: 30px;
+      height: 30px;
+      font-size: 0.75rem;
+    }
+  
+    .research-reference-content h3 {
+      font-size: 0.9rem;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .research-references-summary,
+    .research-references-chevron {
+      transition: none;
+    }
+  }
+  

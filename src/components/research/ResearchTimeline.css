@@ -1,0 +1,158 @@
+.research-timeline {
+    position: relative;
+    margin: 40px 0;
+    padding-left: 32px;
+  }
+  
+  .research-timeline::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 7px;
+    width: 2px;
+    background: #e6ccd5;
+  }
+  
+  .research-timeline-item {
+    position: relative;
+    padding-bottom: 36px;
+  }
+  
+  .research-timeline-item:last-child {
+    padding-bottom: 0;
+  }
+  
+  .research-timeline-dot {
+    position: absolute;
+    top: 7px;
+    left: -31px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #a7435b;
+    box-shadow: 0 0 0 5px #f4e5eb;
+  }
+  
+  .research-timeline-content {
+    padding: 22px 26px;
+    background: #fffaf7;
+    border: 1px solid #eadce1;
+    border-radius: 16px;
+    transition: border-color 0.2s ease;
+  }
+  
+  .research-timeline-content:hover {
+    border-color: #c58b9c;
+  }
+  
+  .research-timeline-period {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #a7435b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  
+  .research-timeline-content h3 {
+    margin: 0 0 12px;
+    color: #30272b;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .research-timeline-content p {
+    margin: 0 0 18px;
+    color: #62565b;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  
+  .research-timeline-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .research-timeline-technology {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #f3e5eb;
+    color: #874354;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  
+  .research-timeline-sources {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+    color: #786b70;
+    font-size: 0.75rem;
+  }
+  
+  .research-timeline-sources a {
+    color: #a7435b;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  
+  .research-timeline-sources a:hover {
+    color: #783044;
+  }
+  
+  .research-timeline-sources a:focus-visible {
+    outline: 2px solid #a7435b;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  
+  @media (max-width: 600px) {
+    .research-timeline {
+      margin: 28px 0;
+      padding-left: 25px;
+    }
+  
+    .research-timeline::before {
+      left: 5px;
+    }
+  
+    .research-timeline-dot {
+      left: -25px;
+      width: 12px;
+      height: 12px;
+    }
+  
+    .research-timeline-item {
+      padding-bottom: 24px;
+    }
+  
+    .research-timeline-content {
+      padding: 18px 16px;
+      border-radius: 12px;
+    }
+  
+    .research-timeline-content h3 {
+      font-size: 1.1rem;
+    }
+  
+    .research-timeline-content p {
+      font-size: 0.9rem;
+    }
+  
+    .research-timeline-technology {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .research-timeline-content {
+      transition: none;
+    }
+  }
+  
