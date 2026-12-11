@@ -40,8 +40,13 @@ export default function ResearchChart({
   const rawMax = Math.max(0, ...allValues);
 
   const minValue = rawMin;
-  const maxValue = rawMax === rawMin ? rawMin + 1 : rawMax;
-  const range = maxValue - minValue;
+
+  const maxValue =
+    chart.scale === "percentage"
+      ? Math.max(100, rawMax)
+      : rawMax;
+
+      const range = maxValue - minValue || 1;
 
   const width = Math.max(640, chart.data.length * 52);
   const height = 320;

@@ -32,6 +32,7 @@ export interface ResearchSource {
     subtitle?: string;
     type: "line" | "bar" | "horizontal-bar";
     unit: "%" | "number";
+    scale?: "percentage" | "dynamic";
     series: ResearchChartSeries[];
     data: ResearchChartDataPoint[];
     sourceIds: string[];

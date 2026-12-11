@@ -1,4 +1,3 @@
-
 import type { DeveloperResearchArticle } from "../types/research";
 
 export const developerResearch: DeveloperResearchArticle = {
@@ -73,7 +72,7 @@ export const developerResearch: DeveloperResearchArticle = {
           type: "highlight",
           title: "Did you know?",
           text: "SQL originated in the 1970s and remains widely used today. A technology does not necessarily become irrelevant simply because something newer appears.",
-          sourceIds: ["ibm-database", "stackoverflow-2025"],
+          sourceIds: ["ibm-database", "stackoverflow-timeseries"],
         },
       ],
     },
@@ -144,6 +143,17 @@ export const developerResearch: DeveloperResearchArticle = {
           type: "chart",
           chartId: "yh-employment",
         },
+
+        {
+            type: "paragraph",
+            text: "One interesting observation is that Java's reported usage among international survey respondents has declined while it remains one of the most frequently requested programming languages in the Swedish dataset. This illustrates the difference between programming language popularity and labour market demand. Established technologies such as Java continue to support enterprise systems that require ongoing development and maintenance.",
+            sourceIds: ["oracle-java", "jobbtrender-sweden"],
+          },
+          {
+            type: "paragraph",
+            text: "However, the Swedish dataset combines job advertisements from 2016 to 2026 and does not necessarily reflect current demand. Understanding both international technology trends and local employer requirements can help developers make more informed decisions about which technologies to learn.",
+            sourceIds: ["jobbtrender-sweden"],
+          },
         {
           type: "paragraph",
           text: "Finding employment does not necessarily mean finding employment within the industry you studied for.",
@@ -151,7 +161,7 @@ export const developerResearch: DeveloperResearchArticle = {
         {
           type: "highlight",
           title: "69% in employment",
-          text: "In the 2025 follow-up survey, 69% of Data/IT graduates were employed. This includes employment outside the field they studied.",
+          text: "In the 2025 follow-up of 2024 graduates, 69% of Data/IT graduates were employed. This includes employment outside the field they studied.",
           sourceIds: ["myh-employment-2025"],
         },
         {
@@ -202,7 +212,7 @@ export const developerResearch: DeveloperResearchArticle = {
         },
         {
           type: "paragraph",
-          text: "Arbetsförmedlingen identified growing demand for both frontend and backend competencies during this period. Backend competencies experienced stronger growth.",
+          text: "Arbetsförmedlingen emphasizes that technology skills change over time and that continuous learning is important.",
           sourceIds: ["arbetsformedlingen-2023"],
         },
         {
@@ -227,7 +237,7 @@ export const developerResearch: DeveloperResearchArticle = {
           text: "Java appears prominently in these historical advertisements despite the growing international popularity of Python.",
           sourceIds: [
             "jobbtrender-sweden",
-            "stackoverflow-2025",
+            "stackoverflow-timeseries",
           ],
         },
         {
@@ -388,6 +398,11 @@ export const developerResearch: DeveloperResearchArticle = {
         },
         {
           type: "paragraph",
+          text: "In February 2026 METR reported that newer tools may offer greater speed gains, but participant and task selection made the size of the effect uncertain.",
+          sourceIds: ["metr-2026"],
+        },
+        {
+          type: "paragraph",
           text: "Instead, it illustrates why we should question assumptions about productivity rather than rely entirely on personal impressions.",
         },
         {
@@ -418,7 +433,7 @@ export const developerResearch: DeveloperResearchArticle = {
         },
         {
           type: "paragraph",
-          text: "These projections suggest that software development could remain an important profession. However, global employment forecasts do not guarantee opportunities for junior developers in Sweden.",
+          text: "These expectations suggest that technology will continue to reshape businesses. They do not guarantee opportunities for junior developers in Sweden.",
           sourceIds: ["wef-2025"],
         },
         {
@@ -596,11 +611,12 @@ export const developerResearch: DeveloperResearchArticle = {
   charts: [
     {
       id: "language-popularity",
-      title: "Changing programming language popularity",
+      title: "Reported programming language usage",
       subtitle:
-        "Stack Overflow Developer Survey. Selected survey years.",
+        "Stack Overflow Developer Survey. All respondents, 2017–2026.",
       type: "line",
       unit: "%",
+      scale: "percentage",
       series: [
         {
           key: "javascript",
@@ -634,58 +650,19 @@ export const developerResearch: DeveloperResearchArticle = {
         },
       ],
       data: [
-        {
-          label: "2017",
-          values: {
-            javascript: 61.9,
-            python: 31.7,
-            java: 39.3,
-            csharp: 33.8,
-            typescript: 9.4,
-            sql: 50.8,
-          },
-        },
-        {
-          label: "2018",
-          values: {
-            javascript: 69.8,
-            python: 38.8,
-            java: 45.3,
-            csharp: 34.4,
-            typescript: 17.4,
-            sql: 57,
-          },
-        },
-        {
-          label: "2019",
-          values: {
-            javascript: 67.8,
-            python: 41.7,
-            java: 41.1,
-            csharp: 31,
-            typescript: 21.2,
-            sql: 54.4,
-          },
-        },
-        {
-          label: "2025",
-          values: {
-            javascript: 66,
-            python: 57.9,
-            java: 29.4,
-            csharp: 27.8,
-            typescript: 43.6,
-            sql: 58.6,
-          },
-        },
+        { label: "2017", values: { javascript: 61.9, python: 31.7, java: 39.3, csharp: 33.8, typescript: 9.4, sql: 50.8 } },
+        { label: "2018", values: { javascript: 69.8, python: 38.8, java: 45.3, csharp: 34.4, typescript: 17.4, sql: 57 } },
+        { label: "2019", values: { javascript: 67.8, python: 41.7, java: 41.1, csharp: 31, typescript: 21.2, sql: 54.4 } },
+        { label: "2020", values: { javascript: 67.7, python: 44.1, java: 40.2, csharp: 31.4, typescript: 25.4, sql: 54.7 } },
+        { label: "2021", values: { javascript: 65, python: 48.2, java: 35.4, csharp: 27.9, typescript: 30.2, sql: 47.1 } },
+        { label: "2022", values: { javascript: 65.4, python: 48.1, java: 33.3, csharp: 28, typescript: 34.8, sql: 49.4 } },
+        { label: "2023", values: { javascript: 63.6, python: 49.3, java: 30.6, csharp: 27.6, typescript: 38.9, sql: 48.7 } },
+        { label: "2024", values: { javascript: 62.3, python: 51, java: 30.3, csharp: 27.1, typescript: 38.5, sql: 51 } },
+        { label: "2025", values: { javascript: 66, python: 57.9, java: 29.4, csharp: 27.8, typescript: 43.6, sql: 58.6 } },
+        { label: "2026", values: { javascript: 62, python: 58, java: 27.6, csharp: 27.1, typescript: 43.8, sql: 58.4 } },
       ],
-      sourceIds: [
-        "stackoverflow-2017",
-        "stackoverflow-2018",
-        "stackoverflow-2019",
-        "stackoverflow-2025",
-      ],
-      note: "Draft figures pending source verification. Respondents can select multiple languages. Survey populations may differ between years. These figures measure reported language usage rather than employment demand.",
+      sourceIds: ["stackoverflow-timeseries"],
+      note: "Selected languages, all respondents answering the question. Multiple selections allowed. Survey samples and questions vary by year. Reported usage is not employment demand.",
     },
 
     {
@@ -694,6 +671,7 @@ export const developerResearch: DeveloperResearchArticle = {
       subtitle: "Employment approximately one year after graduation",
       type: "line",
       unit: "%",
+      scale: "percentage",
       series: [
         {
           key: "employment",
@@ -702,26 +680,16 @@ export const developerResearch: DeveloperResearchArticle = {
         },
       ],
       data: [
-        { label: "2012", values: { employment: 82 } },
-        { label: "2013", values: { employment: 80 } },
-        { label: "2014", values: { employment: 77 } },
-        { label: "2015", values: { employment: 78 } },
-        { label: "2016", values: { employment: 84 } },
-        { label: "2017", values: { employment: 91 } },
-        { label: "2018", values: { employment: 90 } },
-        { label: "2019", values: { employment: 90 } },
-        { label: "2020", values: { employment: 84 } },
-        { label: "2021", values: { employment: 84 } },
         { label: "2022", values: { employment: 92 } },
         { label: "2023", values: { employment: 85 } },
         { label: "2024", values: { employment: 74 } },
         { label: "2025", values: { employment: 69 } },
       ],
       sourceIds: [
-        "myh-employment-2024",
+        "myh-software-development-2025",
         "myh-employment-2025",
       ],
-      note: "Historical draft series pending verification. Survey years refer to earlier graduating cohorts. Employment includes jobs outside the field of study.",
+      note: "Follow-up years 2022–2025 refer to graduates from the preceding year. Employment includes jobs outside the field of study.",
     },
 
     {
@@ -748,7 +716,7 @@ export const developerResearch: DeveloperResearchArticle = {
         },
       ],
       sourceIds: ["arbetsformedlingen-2023"],
-      note: "Approximately 74% growth between 2016 and 2021. Figures and measurement units require final verification against the original report.",
+      note: "Unique advertisements published directly in Platsbanken, rounded to the nearest ten. Approximately 74% growth. This is not the entire labour market.",
     },
 
     {
@@ -790,12 +758,12 @@ export const developerResearch: DeveloperResearchArticle = {
           values: { growth: 16 },
         },
         {
-          label: "Software testers",
+          label: "System testers and test leads",
           values: { growth: 12 },
         },
       ],
       sourceIds: ["arbetsformedlingen-2023"],
-      note: "Draft figures from the 2023 occupational analysis. Advertised demand does not represent actual hires.",
+      note: "Selected occupations from Table 2, page 11. Unique advertisements in Platsbanken, not actual hires.",
     },
 
     {
@@ -805,6 +773,7 @@ export const developerResearch: DeveloperResearchArticle = {
         "90,404 system developer advertisements with identified competencies between 2016 and 2026",
       type: "horizontal-bar",
       unit: "%",
+      scale: "percentage",
       series: [
         {
           key: "demand",
@@ -835,7 +804,7 @@ export const developerResearch: DeveloperResearchArticle = {
         },
       ],
       sourceIds: ["jobbtrender-sweden"],
-      note: "Historical snapshot from December 2026. Advertisements may contain multiple competencies. Percentages do not represent current vacancies alone.",
+      note: "Snapshot accessed 11 December 2026. Advertisements may contain multiple competencies. Percentages do not represent current vacancies alone.",
     },
 
     {
@@ -845,6 +814,7 @@ export const developerResearch: DeveloperResearchArticle = {
         "38,039 software and system developer advertisements with identified competencies between 2016 and 2026",
       type: "horizontal-bar",
       unit: "%",
+      scale: "percentage",
       series: [
         {
           key: "demand",
@@ -887,7 +857,7 @@ export const developerResearch: DeveloperResearchArticle = {
         },
       ],
       sourceIds: ["jobbtrender-gothenburg"],
-      note: "Historical snapshot from December 2026. Competencies include programming languages and industry-specific knowledge. The occupational grouping differs from the national chart.",
+      note: "Snapshot accessed 11 December 2026. Competencies include programming languages and industry-specific knowledge. The occupational grouping differs from the national chart.",
     },
 
     {
@@ -896,6 +866,7 @@ export const developerResearch: DeveloperResearchArticle = {
       subtitle: "2024 follow-up survey",
       type: "horizontal-bar",
       unit: "%",
+      scale: "percentage",
       series: [
         {
           key: "employment",
@@ -921,8 +892,8 @@ export const developerResearch: DeveloperResearchArticle = {
           values: { employment: 67 },
         },
       ],
-      sourceIds: ["myh-software-development-2025"],
-      note: "Employment in any occupation. Draft figures require final verification against page 10 of the original report.",
+      sourceIds: ["myh-software-development-2025", "myh-annual-2025"],
+      note: "2024 follow-up of 2023 graduates. Employment in any occupation. MYH area analysis, page 10, and annual report 2025, page 49.",
     },
 
     {
@@ -958,53 +929,38 @@ export const developerResearch: DeveloperResearchArticle = {
 
     {
       id: "future-technology-careers",
-      title: "Projected global employment growth",
-      subtitle: "Selected technology occupations from 2025 to 2030",
+      title: "Technologies expected to transform businesses by 2030",
+      subtitle: "Share of surveyed employers, WEF Future of Jobs Report 2025",
       type: "horizontal-bar",
       unit: "%",
-      series: [
-        {
-          key: "growth",
-          label: "Projected growth",
-          color: "#a7435b",
-        },
-      ],
+      scale: "percentage",
+      series: [{ key: "share", label: "Employers", color: "#a7435b" }],
       data: [
-        {
-          label: "Big data specialists",
-          values: { growth: 120 },
-        },
-        {
-          label: "FinTech engineers",
-          values: { growth: 93 },
-        },
-        {
-          label: "AI and machine learning specialists",
-          values: { growth: 82 },
-        },
-        {
-          label: "Software and application developers",
-          values: { growth: 57 },
-        },
-        {
-          label: "Data analysts and scientists",
-          values: { growth: 41 },
-        },
-        {
-          label: "Information security analysts",
-          values: { growth: 39 },
-        },
-        {
-          label: "DevOps engineers",
-          values: { growth: 38 },
-        },
+        { label: "AI and information processing", values: { share: 86 } },
+        { label: "Robotics and automation", values: { share: 58 } },
+        { label: "Energy technologies", values: { share: 41 } },
       ],
       sourceIds: ["wef-2025"],
-      note: "Approximate draft values from Figure 2.2. These are global employer projections rather than guaranteed employment growth or Swedish junior job forecasts.",
+      note: "Employer expectations, not measured job growth or forecasts of Swedish junior vacancies.",
     },
   ],
 
   sources: [
+    {
+      id: "myh-annual-2025",
+      organization: "MYH",
+      title: "Årsredovisning 2025",
+      year: 2025,
+      url: "https://assets.myh.se/docs/publikationer/arsredovisningar/arsredovisning-2025-myndigheten-for-yrkeshogskolan.pdf#page=49",
+      note: "Diagram 6, page 49.",
+    },
+    {
+      id: "metr-2026",
+      organization: "METR",
+      title: "We are Changing our Developer Productivity Experiment Design",
+      year: 2026,
+      url: "https://metr.org/blog/2026-02-24-uplift-update/",
+    },
     {
       id: "computer-history",
       organization: "Computer History Museum",
@@ -1019,32 +975,12 @@ export const developerResearch: DeveloperResearchArticle = {
       url: "https://www.ibm.com/history/relational-database",
     },
     {
-      id: "stackoverflow-2017",
-      organization: "Stack Overflow",
-      title: "Developer Survey 2017",
-      year: 2017,
-      url: "https://survey.stackoverflow.co/2017/",
-    },
-    {
-      id: "stackoverflow-2018",
-      organization: "Stack Overflow",
-      title: "Developer Survey 2018",
-      year: 2018,
-      url: "https://survey.stackoverflow.co/2018/",
-    },
-    {
-      id: "stackoverflow-2019",
-      organization: "Stack Overflow",
-      title: "Developer Survey 2019",
-      year: 2019,
-      url: "https://survey.stackoverflow.co/2019/",
-    },
-    {
-      id: "stackoverflow-2025",
-      organization: "Stack Overflow",
-      title: "Developer Survey 2025",
-      year: 2025,
-      url: "https://survey.stackoverflow.co/2025/technology/",
+      id: "stackoverflow-timeseries",
+      organization: "Stack Exchange Inc.",
+      title: "Programming, scripting, and markup languages — historical data",
+      year: 2026,
+      url: "https://survey.stackoverflow.co/2026/technology/data/languages-timeseries",
+      note: "Stack Overflow Developer Survey 2026. Data licensed under ODbL 1.0.",
     },
     {
       id: "oracle-java",
@@ -1083,22 +1019,13 @@ export const developerResearch: DeveloperResearchArticle = {
       url: "https://www.python.org/about/apps/",
     },
     {
-      id: "myh-employment-2024",
-      organization:
-        "Swedish National Agency for Higher Vocational Education",
-      title: "Sysselsättning 2024",
-      year: 2024,
-      url: "https://www.myh.se/",
-      note: "Direct report URL and historical figures pending verification.",
-    },
-    {
       id: "myh-employment-2025",
       organization:
         "Swedish National Agency for Higher Vocational Education",
       title: "Svårare att få arbete efter yrkeshögskoleexamen",
       year: 2025,
-      url: "https://www.myh.se/",
-      note: "Published 17 December 2025. Direct publication URL pending verification.",
+      url: "https://www.myh.se/nyhetsrum/nyheter/svarare-att-fa-arbete-efter-yrkeshogskoleexamen",
+      note: "17 December 2025. Survey of 2024 graduates; 42% response rate.",
     },
     {
       id: "myh-software-development-2025",
@@ -1106,16 +1033,16 @@ export const developerResearch: DeveloperResearchArticle = {
         "Swedish National Agency for Higher Vocational Education",
       title: "Områdesanalys: Mjukvaruutveckling 2025",
       year: 2025,
-      url: "https://www.myh.se/",
-      note: "Page 10. Direct report URL pending verification.",
+      url: "https://assets.myh.se/docs/publikationer/omradesanalyser/omradesanalys-mjukvaruutveckling-2025.pdf#page=10",
+      note: "Page 10.",
     },
     {
       id: "arbetsformedlingen-2023",
       organization: "Arbetsförmedlingen",
       title: "Långsiktig yrkesområdesanalys: Data och it",
       year: 2023,
-      url: "https://arbetsformedlingen.se/",
-      note: "February 2023. Table 2 on page 11. Direct report URL pending verification.",
+      url: "https://arbetsformedlingen.se/download/18.5f890e31185c874ca00f43/1675237491941/langsiktig-yrkesomr%C3%A5desanalys-inom-data-och-it-2023.pdf#page=11",
+      note: "February 2023. Table 2 on page 11.",
     },
     {
       id: "jobbtrender-sweden",
@@ -1154,7 +1081,7 @@ export const developerResearch: DeveloperResearchArticle = {
       title: "The Future of Jobs Report 2025",
       year: 2025,
       url: "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
-      note: "Figure 2.2. Projected employment growth from 2025 to 2030.",
+      note: "Report overview and employer expectations for 2025–2030.",
     },
   ],
 };
