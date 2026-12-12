@@ -1,0 +1,326 @@
+.research-chart {
+    margin: 36px 0;
+    padding: 28px;
+    background: #fffaf7;
+    border: 1px solid #eadce1;
+    border-radius: 18px;
+    min-width: 0;
+  }
+  
+  .research-chart-header {
+    margin-bottom: 24px;
+  }
+  
+  .research-chart-header h3 {
+    margin: 0 0 8px;
+    color: #30272b;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  
+  .research-chart-header p {
+    margin: 0;
+    color: #786b70;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  
+  /* Chart legend */
+  
+  .research-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  
+  .research-chart-legend-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid #eadce1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #51454a;
+    font-family: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  
+  .research-chart-legend-button:hover {
+    border-color: #c58b9c;
+  }
+  
+  .research-chart-legend-button.is-hidden {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+  
+  .research-chart-legend-button:disabled {
+    cursor: default;
+  }
+  
+  .research-chart-legend-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  
+  /* SVG charts */
+  
+  .research-chart-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  
+  .research-chart-svg {
+    display: block;
+    width: 100%;
+    min-width: 540px;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .research-chart-axis-label {
+    fill: #786b70;
+    font-size: 11px;
+    font-family: inherit;
+  }
+  
+  .research-chart-value {
+    fill: #51454a;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .research-chart-point {
+    cursor: default;
+    transition: r 0.15s ease;
+  }
+  
+  .research-chart-point:hover {
+    r: 6;
+  }
+  
+  /* Horizontal bar charts */
+  
+  .research-horizontal-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .research-horizontal-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .research-horizontal-label {
+    color: #51454a;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  
+  .research-horizontal-series {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .research-horizontal-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: #786b70;
+  }
+  
+  .research-horizontal-details strong {
+    margin-left: auto;
+    color: #a7435b;
+    font-size: 0.85rem;
+  }
+  
+  .research-horizontal-track {
+    position: relative;
+    height: 14px;
+    background: #f0e5e9;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  
+  .research-horizontal-bar {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+  
+  .research-horizontal-zero {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #786b70;
+    z-index: 1;
+  }
+  
+  .research-horizontal-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -8px;
+    color: #786b70;
+    font-size: 0.75rem;
+  }
+  
+  /* Data table */
+  
+  .research-chart-data-button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 8px 14px;
+    border: 1px solid #d9bec8;
+    border-radius: 8px;
+    background: transparent;
+    color: #a7435b;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  
+  .research-chart-data-button:hover {
+    background: #f3e5eb;
+  }
+  
+  .research-chart-table-wrapper {
+    margin-top: 18px;
+    overflow-x: auto;
+  }
+  
+  .research-chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    text-align: left;
+  }
+  
+  .research-chart-table caption {
+    padding: 10px 0;
+    color: #786b70;
+    text-align: left;
+  }
+  
+  .research-chart-table th,
+  .research-chart-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eadce1;
+    white-space: nowrap;
+  }
+  
+  .research-chart-table thead {
+    background: #f3e5eb;
+  }
+  
+  .research-chart-table th {
+    color: #51454a;
+    font-weight: 600;
+  }
+  
+  .research-chart-table td {
+    color: #62565b;
+  }
+  
+  /* Sources and notes */
+  
+  .research-chart-caption {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #eadce1;
+    color: #786b70;
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+  
+  .research-chart-caption p {
+    margin: 0 0 10px;
+  }
+  
+  .research-chart-sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .research-chart-sources a {
+    color: #a7435b;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  
+  .research-chart button:focus-visible,
+  .research-chart a:focus-visible {
+    outline: 2px solid #a7435b;
+    outline-offset: 4px;
+  }
+  
+  /* Responsive layout */
+  
+  @media (max-width: 600px) {
+    .research-chart {
+      margin: 26px 0;
+      padding: 18px 15px;
+      border-radius: 12px;
+    }
+  
+    .research-chart-header {
+      margin-bottom: 18px;
+    }
+  
+    .research-chart-header h3 {
+      font-size: 1.05rem;
+    }
+  
+    .research-chart-header p {
+      font-size: 0.8rem;
+    }
+  
+    .research-chart-legend-button {
+      padding: 6px 9px;
+      font-size: 0.72rem;
+    }
+  
+    .research-horizontal-chart {
+      gap: 17px;
+    }
+  
+    .research-horizontal-label {
+      font-size: 0.85rem;
+    }
+  
+    .research-horizontal-track {
+      height: 12px;
+    }
+  
+    .research-chart-caption {
+      font-size: 0.75rem;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .research-chart-point,
+    .research-chart-legend-button,
+    .research-horizontal-bar {
+      transition: none;
+    }
+  }
+  
