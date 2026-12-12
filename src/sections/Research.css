@@ -1,4 +1,3 @@
-
 .research-preview {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
@@ -6,20 +5,30 @@
   scroll-margin-top: 90px;
 }
 
-.research-preview-heading {
+/* Section header */
+
+.research-preview-header {
   max-width: 850px;
   margin-bottom: 36px;
 }
 
-.research-preview-heading h2 {
-  margin-bottom: 20px;
+.research-preview-eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.research-preview-header h2 {
+  margin: 12px 0 20px;
   font-family: var(--font-heading);
-  font-size: clamp(38px, 5vw, 58px);
+  font-size: clamp(34px, 5vw, 58px);
   font-weight: 500;
   line-height: 1.15;
 }
 
-.research-preview-intro {
+.research-preview-header p {
   max-width: 650px;
   color: var(--text-soft);
   line-height: 1.8;
@@ -28,16 +37,10 @@
 /* Featured article */
 
 .research-preview-card {
-  position: relative;
-  padding: 42px;
+  padding: clamp(22px, 4vw, 42px);
   background: rgba(255, 253, 251, 0.92);
   border: 1px solid rgba(167, 67, 91, 0.15);
   border-radius: 22px;
-  transition: border-color 0.25s ease;
-}
-
-.research-preview-card:hover {
-  border-color: rgba(167, 67, 91, 0.4);
 }
 
 .research-preview-category {
@@ -48,7 +51,7 @@
   color: var(--accent);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -65,8 +68,7 @@
   max-width: 780px;
   margin: 0;
   color: var(--text-soft);
-  font-size: 16px;
-  line-height: 1.85;
+  line-height: 1.8;
 }
 
 /* Article statistics */
@@ -74,32 +76,26 @@
 .research-preview-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 16px;
   margin: 30px 0;
   padding: 24px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-block: 1px solid var(--border);
 }
 
 .research-preview-stat {
   display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.research-preview-stat svg {
-  flex-shrink: 0;
-  color: var(--accent);
-}
-
-.research-preview-stat > div {
-  display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.research-preview-stat svg,
+.research-preview-stat strong {
+  color: var(--accent);
 }
 
 .research-preview-stat strong {
-  color: var(--accent);
   font-size: 24px;
   font-weight: 600;
   line-height: 1.2;
@@ -120,7 +116,7 @@
   gap: 12px;
   padding: 13px 22px;
   background: var(--accent);
-  color: #ffffff;
+  color: #fff;
   border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
@@ -130,37 +126,12 @@
 
 .research-preview-link:hover {
   background: #873449;
-  color: #ffffff;
-}
-
-.research-preview-link svg {
-  transition: transform 0.2s ease;
-}
-
-.research-preview-link:hover svg {
-  transform: translateX(4px);
+  color: #fff;
 }
 
 .research-preview-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-}
-
-/* Tablet */
-
-@media (max-width: 900px) {
-  .research-preview {
-    width: calc(100% - 40px);
-    padding: 55px 0;
-  }
-
-  .research-preview-card {
-    padding: 30px;
-  }
-
-  .research-preview-stats {
-    gap: 16px;
-  }
 }
 
 /* Mobile */
@@ -171,54 +142,27 @@
     padding: 45px 0;
   }
 
-  .research-preview-heading {
+  .research-preview-header {
     margin-bottom: 26px;
   }
 
-  .research-preview-heading h2 {
-    font-size: clamp(34px, 9vw, 44px);
-  }
-
-  .research-preview-intro {
-    font-size: 14px;
-  }
-
   .research-preview-card {
-    padding: 22px;
     border-radius: 16px;
   }
 
   .research-preview-category {
-    gap: 8px;
     font-size: 10px;
-    letter-spacing: 0.8px;
   }
 
-  .research-preview-card h3 {
-    font-size: 28px;
-  }
-
+  .research-preview-header p,
   .research-preview-description {
     font-size: 14px;
-    line-height: 1.8;
   }
 
   .research-preview-stats {
     gap: 10px;
     margin: 24px 0;
     padding: 20px 0;
-  }
-
-  .research-preview-stat {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    text-align: center;
-  }
-
-  .research-preview-stat svg {
-    width: 20px;
-    height: 20px;
   }
 
   .research-preview-stat strong {
@@ -236,9 +180,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .research-preview-card,
-  .research-preview-link,
-  .research-preview-link svg {
+  .research-preview-link {
     transition: none;
   }
 }

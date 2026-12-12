@@ -1,5 +1,4 @@
-
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import AnimatedBackground from "./components/AnimatedBackground";
@@ -15,6 +14,19 @@ const DeveloperResearch = lazy(
 
 function App() {
   const [isCVModalOpen, setIsCVModalOpen] = useState(false);
+
+  useEffect(() => {
+    const navigation = performance.getEntriesByType(
+      "navigation"
+    )[0] as PerformanceNavigationTiming | undefined;
+
+    if (
+      navigation?.type === "reload" &&
+      (window.location.pathname !== "/" || window.location.hash)
+    ) {
+      window.location.replace("/");
+    }
+  }, []);
 
   return (
     <>
