@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { HiMenu, HiX } from "react-icons/hi";
 import "./Navbar.css";
@@ -7,8 +7,34 @@ type NavbarProps = {
   onOpenCVModal: () => void;
 };
 
+const navigationLinks = [
+  { label: "Research", to: "/#research" },
+  { label: "Projects", to: "/#projects" },
+  { label: "Skills", to: "/#skills" },
+  { label: "AI Assistant", to: "/#ai-assistant" },
+];
+
 function Navbar({ onOpenCVModal }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -19,34 +45,46 @@ function Navbar({ onOpenCVModal }: NavbarProps) {
 
   return (
     <header className="navbar">
-      {/* Animated logo */}
+      {/* Personal logo */}
       <Link
         to="/#home"
         className="navbar-logo"
         aria-label="Ilham Feysel - Home"
         onClick={closeMenu}
       >
-        <span className="logo-ring logo-ring-outer" />
-        <span className="logo-ring logo-ring-inner" />
+        <span
+          className="logo-ring logo-ring-outer"
+          aria-hidden="true"
+        />
+
+        <span
+          className="logo-ring logo-ring-inner"
+          aria-hidden="true"
+        />
 
         <span className="logo-text">
           IF<span className="logo-dot">.</span>
         </span>
       </Link>
 
-      {/* Mobile menu button */}
+      {/* Mobile menu toggle */}
       <button
+        ref={menuButtonRef}
         type="button"
         className="navbar-menu-button"
         aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}
         aria-controls="main-navigation"
-        onClick={() => setMenuOpen(!menuOpen)}
+        onClick={() => setMenuOpen((previous) => !previous)}
       >
-        {menuOpen ? <HiX size={26} /> : <HiMenu size={26} />}
+        {menuOpen ? (
+          <HiX size={26} aria-hidden="true" />
+        ) : (
+          <HiMenu size={26} aria-hidden="true" />
+        )}
       </button>
 
-      {/* Navigation */}
+      {/* Main navigation */}
       <nav
         id="main-navigation"
         className={`navbar-links ${
@@ -54,23 +92,16 @@ function Navbar({ onOpenCVModal }: NavbarProps) {
         }`}
         aria-label="Main navigation"
       >
-        <Link to="/#research" onClick={closeMenu}>
-          Research
-        </Link>
+        {navigationLinks.map((link) => (
+          <Link
+            key={link.to}
+            to={link.to}
+            onClick={closeMenu}
+          >
+            {link.label}
+          </Link>
+        ))}
 
-        <Link to="/#projects" onClick={closeMenu}>
-          Projects
-        </Link>
-
-        <Link to="/#skills" onClick={closeMenu}>
-          Skills
-        </Link>
-
-        <Link to="/#contact" onClick={closeMenu}>
-          Contact
-        </Link>
-
-        {/* CV button inside mobile menu */}
         <button
           type="button"
           className="navbar-mobile-cv"
@@ -80,7 +111,7 @@ function Navbar({ onOpenCVModal }: NavbarProps) {
         </button>
       </nav>
 
-      {/* CV button on desktop */}
+      {/* Desktop CV button */}
       <button
         type="button"
         className="cv-button navbar-desktop-cv"

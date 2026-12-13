@@ -1,257 +1,188 @@
+/* Navbar layout */
+
 .navbar {
-    width: min(1180px, calc(100% - 48px));
-    height: 90px;
-    margin: 0 auto;
-  
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  
-  .navbar-logo {
-    width: 48px;
-    height: 48px;
-  
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  
-    border: 1px solid var(--border);
-    border-radius: 50%;
-  
-    font-family: var(--font-heading);
-    font-size: 20px;
-    color: var(--accent);
-  }
-  
-  .navbar nav {
-    display: flex;
-    align-items: center;
-    gap: 38px;
-  }
-  
-  .navbar nav a {
-    position: relative;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
-    transition: color 0.25s ease;
-  }
-  
-  .navbar nav a:hover {
-    color: var(--accent);
-  }
-  
-  .navbar nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -8px;
-  
-    width: 0;
-    height: 2px;
-  
-    background: var(--accent);
-    transition: width 0.25s ease;
-  }
-  
-  .navbar nav a:hover::after {
-    width: 100%;
-  }
-  
-  .cv-button {
-    padding: 12px 20px;
-  
-    background: var(--accent);
-    color: white;
-    border-radius: 6px;
-  
-    font-size: 14px;
-    font-weight: 500;
-  
-    transition:
-      transform 0.2s ease,
-      background 0.2s ease;
-  }
-  
-  .cv-button:hover {
-    background: var(--accent-dark);
-    transform: translateY(-2px);
-  }
-
-  /* Animated personal logo */
-.navbar-logo {
-    position: relative;
-    width: 62px;
-    height: 62px;
-  
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  
-    flex-shrink: 0;
-    border-radius: 50%;
-    isolation: isolate;
-  }
-  
-  /* Rotating decorative rings */
-  .logo-ring {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-  }
-  
-  .logo-ring-outer {
-    inset: 2px;
-    border: 2px dashed rgba(167, 67, 91, 0.55);
-    animation: logoSpin 12s linear infinite;
-  }
-  
-  .logo-ring-inner {
-    inset: 9px;
-    border: 1px solid rgba(167, 67, 91, 0.45);
-    border-top: 2px solid var(--accent);
-    border-bottom: 2px solid var(--accent);
-    animation: logoSpinReverse 6s linear infinite;
-  }
-  
-  /* Floating initials */
-  .logo-text {
-    position: relative;
-    z-index: 1;
-  
-    font-family: var(--font-heading);
-    font-size: 23px;
-    font-weight: 600;
-    letter-spacing: -2px;
-  
-    color: var(--accent);
-  
-    animation: logoFloat 3s ease-in-out infinite;
-  }
-  
-  .logo-dot {
-    color: var(--accent-dark);
-  }
-  
-  /* More movement when hovering */
-  .navbar-logo:hover .logo-ring-outer {
-    animation-duration: 3s;
-  }
-  
-  .navbar-logo:hover .logo-ring-inner {
-    animation-duration: 1.5s;
-  }
-  
-  .navbar-logo:hover .logo-text {
-    animation: logoPulse 0.8s ease-in-out infinite alternate;
-  }
-  
-  /* Animations */
-  @keyframes logoSpin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  
-  @keyframes logoSpinReverse {
-    to {
-      transform: rotate(-360deg);
-    }
-  }
-  
-  @keyframes logoFloat {
-    0%, 100% {
-      transform: translateY(0);
-    }
-  
-    50% {
-      transform: translateY(-4px);
-    }
-  }
-  
-  @keyframes logoPulse {
-    to {
-      transform: scale(1.15);
-    }
-  }
-  
-  @media (prefers-reduced-motion: reduce) {
-    .logo-ring,
-    .logo-text {
-      animation: none !important;
-    }
-  }
-
-  /* Glass-style navigation */
-
-.navbar-links {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  
-    padding: 7px;
-  
-    background: rgba(255, 255, 255, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 50px;
-  
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  
-    box-shadow: 0 6px 25px rgba(100, 50, 70, 0.04);
-  }
-  
-  .navbar .navbar-links a {
-    position: relative;
-  
-    padding: 11px 18px;
-  
-    border-radius: 30px;
-  
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 500;
-  
-    transition:
-      background 0.3s ease,
-      color 0.3s ease,
-      transform 0.3s ease;
-  }
-  
-  .navbar .navbar-links a:hover {
-    background: rgba(167, 67, 91, 0.12);
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
-  
-  /* Remove the old underline animation */
-  
-  .navbar .navbar-links a::after {
-    display: none;
-  }
-
-
-/* ====================================
-   RESPONSIVE NAVBAR
-==================================== */
-
-/* Hidden on desktop */
-.navbar-menu-button {
-  display: none;
+  position: relative;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1180px, calc(100% - 48px));
+  height: 90px;
+  margin: 0 auto;
 }
 
+/* Personal logo */
+
+.navbar-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  isolation: isolate;
+}
+
+.logo-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.logo-ring-outer {
+  inset: 2px;
+  border: 2px dashed rgba(167, 67, 91, 0.55);
+  animation: logoSpin 12s linear infinite;
+}
+
+.logo-ring-inner {
+  inset: 9px;
+  border: 1px solid rgba(167, 67, 91, 0.45);
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  animation: logoSpinReverse 6s linear infinite;
+}
+
+.logo-text {
+  position: relative;
+  z-index: 1;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+.logo-dot {
+  color: var(--accent-dark);
+}
+
+.navbar-logo:hover .logo-ring-outer {
+  animation-duration: 3s;
+}
+
+.navbar-logo:hover .logo-ring-inner {
+  animation-duration: 1.5s;
+}
+
+.navbar-logo:hover .logo-text {
+  animation: logoPulse 0.8s ease-in-out infinite alternate;
+}
+
+/* Logo animations */
+
+@keyframes logoSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes logoSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes logoPulse {
+  to {
+    transform: scale(1.15);
+  }
+}
+
+/* Glass-style navigation */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 25px rgba(100, 50, 70, 0.04);
+}
+
+.navbar-links a {
+  padding: 11px 18px;
+  border-radius: 30px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.navbar-links a:hover {
+  background: rgba(167, 67, 91, 0.12);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* CV buttons */
+
+.cv-button,
+.navbar-mobile-cv {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.cv-button:hover,
+.navbar-mobile-cv:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+/* Mobile controls */
+
+.navbar-menu-button,
 .navbar-mobile-cv {
   display: none;
 }
 
+/* Keyboard accessibility */
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 /* Tablet and mobile */
+
 @media (max-width: 900px) {
   .navbar {
-    position: relative;
     width: calc(100% - 36px);
     height: 78px;
-    z-index: 100;
   }
 
   .navbar-logo {
@@ -263,77 +194,59 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 44px;
     height: 44px;
-
     margin-left: auto;
     padding: 0;
     border: 1px solid rgba(167, 67, 91, 0.2);
     border-radius: 12px;
-
     background: rgba(255, 255, 255, 0.65);
     color: var(--accent);
     cursor: pointer;
-  }
-
-  .navbar-menu-button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
   }
 
   .navbar-desktop-cv {
     display: none;
   }
 
-  .navbar .navbar-links {
-    display: none;
+  .navbar-links {
     position: absolute;
-
     top: calc(100% - 5px);
     left: 0;
     right: 0;
-
+    display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
-
     padding: 14px;
-    border-radius: 18px;
-
-    background: rgba(255, 247, 249, 0.97);
     border: 1px solid rgba(167, 67, 91, 0.12);
-
+    border-radius: 18px;
+    background: rgba(255, 247, 249, 0.97);
     box-shadow: 0 15px 40px rgba(100, 50, 70, 0.15);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
 
-  .navbar .navbar-links.navbar-links-open {
+  .navbar-links.navbar-links-open {
     display: flex;
   }
 
-  .navbar .navbar-links a {
+  .navbar-links a {
     display: block;
     padding: 14px 16px;
-    font-size: 15px;
     border-radius: 10px;
+    font-size: 15px;
   }
 
-  .navbar .navbar-links .navbar-mobile-cv {
+  .navbar-mobile-cv {
     display: block;
     margin-top: 8px;
     text-align: center;
-    background: var(--accent);
-    color: white;
     font-weight: 600;
   }
-
-  .navbar .navbar-links .navbar-mobile-cv:hover {
-    background: var(--accent-dark);
-    color: white;
-  }
 }
+
+/* Small mobile screens */
 
 @media (max-width: 480px) {
   .navbar {
@@ -348,5 +261,26 @@
 
   .logo-text {
     font-size: 20px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .logo-ring,
+  .navbar .logo-text {
+    animation: none;
+  }
+
+  .navbar-links a,
+  .cv-button,
+  .navbar-mobile-cv {
+    transition: none;
+  }
+
+  .navbar-links a:hover,
+  .cv-button:hover,
+  .navbar-mobile-cv:hover {
+    transform: none;
   }
 }
