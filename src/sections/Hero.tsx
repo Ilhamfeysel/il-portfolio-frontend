@@ -1,71 +1,43 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import heroPhoto from "../assets/hero-photo.jpg";
 import "./Hero.css";
 
 function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section className="hero" id="home">
-      {/* Left side */}
       <motion.div
         className="hero-content"
-        initial={{ opacity: 0, y: 30 }}
+        initial={
+          prefersReducedMotion
+            ? false
+            : { opacity: 0, y: 30 }
+        }
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.7,
+          ease: "easeOut",
+        }}
       >
-        {/* Introduction */}
-        <motion.p
-          className="hero-intro"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-        >
-          Hi, I'm
-        </motion.p>
+        <p className="hero-intro">Hi, I'm</p>
 
-        {/* Name */}
-        <motion.h1
-          className="hero-name"
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
+        <h1 className="hero-name">
           <span className="hero-first-name">Ilham</span>
           <span className="hero-last-name">Feysel</span>
-        </motion.h1>
+        </h1>
 
-        {/* Job title */}
-<motion.h2
-  initial={{ opacity: 0, y: 15 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ delay: 0.45, duration: 0.6 }}
->
-  Full-Stack Software Developer
-</motion.h2>
+        <h2>Full-Stack Software Developer</h2>
 
-{/* Description */}
-<motion.p
-  className="hero-description"
-  initial={{ opacity: 0 }}
-  animate={{ opacity: 1 }}
-  transition={{ delay: 0.6, duration: 0.7 }}
->
-  Driven by curiosity and a passion for problem solving,
-  I build meaningful software, explore new technologies
-  and turn challenges into opportunities.
-</motion.p>
+        <p className="hero-description">
+          Driven by curiosity and a passion for problem solving,
+          I build meaningful software, explore new technologies
+          and turn challenges into opportunities.
+        </p>
 
-       
-
-        {/* Social media icons */}
-        <motion.div
-          className="hero-socials"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.75, duration: 0.5 }}
-        >
-          {/* GitHub */}
+        <div className="hero-socials">
           <a
             href="https://github.com/Ilhamfeysel"
             target="_blank"
@@ -73,10 +45,9 @@ function Hero() {
             aria-label="GitHub profile"
             title="GitHub"
           >
-            <FaGithub size={21} />
+            <FaGithub size={21} aria-hidden="true" />
           </a>
 
-          {/* LinkedIn */}
           <a
             href="https://www.linkedin.com/in/ilhamfeysel/"
             target="_blank"
@@ -84,28 +55,29 @@ function Hero() {
             aria-label="LinkedIn profile"
             title="LinkedIn"
           >
-            <FaLinkedinIn size={21} />
+            <FaLinkedinIn size={21} aria-hidden="true" />
           </a>
 
-          {/* Email */}
           <a
             href="mailto:ilhamfeysel@gmail.com"
             aria-label="Send me an email"
             title="Email"
           >
-            <HiOutlineMail size={23} />
+            <HiOutlineMail size={23} aria-hidden="true" />
           </a>
-        </motion.div>
+        </div>
       </motion.div>
 
-      {/* Right side - Profile image */}
       <motion.div
         className="hero-image"
-        initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }}
+        initial={
+          prefersReducedMotion
+            ? false
+            : { opacity: 0, y: 20 }
+        }
+        animate={{ opacity: 1, y: 0 }}
         transition={{
-          delay: 0.3,
-          duration: 0.8,
+          duration: prefersReducedMotion ? 0 : 0.8,
           ease: "easeOut",
         }}
       >
@@ -113,6 +85,7 @@ function Hero() {
           src={heroPhoto}
           alt="Portrait of Ilham Feysel"
           className="hero-photo"
+          fetchPriority="high"
         />
       </motion.div>
     </section>

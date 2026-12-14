@@ -1,15 +1,12 @@
-
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
-  ArrowUp,
   BookOpen,
   CalendarDays,
   UserRound,
 } from "lucide-react";
 
 import { developerResearch } from "../data/developerResearch";
-
 import type { ResearchContentBlock } from "../types/research";
 
 import ResearchTimeline from "../components/research/ResearchTimeline";
@@ -91,20 +88,14 @@ export default function DeveloperResearch() {
 
       case "quote":
         return (
-          <blockquote
-            className="research-quote"
-            key={key}
-          >
+          <blockquote className="research-quote" key={key}>
             <p>{block.text}</p>
           </blockquote>
         );
 
       case "highlight":
         return (
-          <aside
-            className="research-highlight"
-            key={key}
-          >
+          <aside className="research-highlight" key={key}>
             <h3>{block.title}</h3>
 
             <p>
@@ -144,35 +135,19 @@ export default function DeveloperResearch() {
     }
   };
 
-  const scrollToTop = () => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "instant" : "smooth",
-    });
-  };
-
   return (
-
     <div className="developer-research">
       <div className="research-container">
-
         {/* Back navigation */}
-
         <Link
-          to="/#journey"
+          to="/#research"
           className="research-back-link"
         >
           <ArrowLeft size={18} aria-hidden="true" />
-
-          Back to my journey
+          Back to research
         </Link>
 
         {/* Article header */}
-
         <header className="research-header">
           <span className="research-eyebrow">
             Research & Personal Reflection
@@ -187,15 +162,11 @@ export default function DeveloperResearch() {
           <div className="research-meta">
             <span>
               <UserRound size={16} aria-hidden="true" />
-
               {author}
             </span>
 
             <span>
-              <CalendarDays
-                size={16}
-                aria-hidden="true"
-              />
+              <CalendarDays size={16} aria-hidden="true" />
 
               <time dateTime={publishedDate}>
                 {formattedDate}
@@ -204,36 +175,30 @@ export default function DeveloperResearch() {
 
             <span>
               <BookOpen size={16} aria-hidden="true" />
-
               {sections.length} sections
             </span>
           </div>
         </header>
 
         {/* Research overview */}
-
         <div className="research-overview">
           <div className="research-overview-item">
             <strong>{timeline.length}</strong>
-
             <span>Historical periods</span>
           </div>
 
           <div className="research-overview-item">
             <strong>{charts.length}</strong>
-
             <span>Interactive charts</span>
           </div>
 
           <div className="research-overview-item">
             <strong>{sources.length}</strong>
-
             <span>Research sources</span>
           </div>
         </div>
 
         {/* Table of contents */}
-
         <nav
           className="research-contents"
           aria-label="Article contents"
@@ -244,27 +209,25 @@ export default function DeveloperResearch() {
             {sections.map((section) => (
               <li key={section.id}>
                 <Link to={`#${section.id}`}>
-  <span className="research-contents-number">
-    {section.number}
-  </span>
+                  <span className="research-contents-number">
+                    {section.number}
+                  </span>
 
-  <span>{section.title}</span>
-</Link>
+                  <span>{section.title}</span>
+                </Link>
               </li>
             ))}
 
             <li>
-            <Link to="#research-references">
-  <BookOpen size={16} aria-hidden="true" />
-
-  <span>Sources & References</span>
-</Link>
+              <Link to="#research-references">
+                <BookOpen size={16} aria-hidden="true" />
+                <span>Sources & References</span>
+              </Link>
             </li>
           </ol>
         </nav>
 
         {/* Article content */}
-
         <article className="research-article">
           {sections.map((section) => (
             <section
@@ -302,18 +265,14 @@ export default function DeveloperResearch() {
         </article>
 
         {/* References */}
-
         <ResearchReferences sources={sources} />
 
         {/* Footer navigation */}
-
         <footer className="research-footer">
           <div className="research-footer-message">
             <span>Thank you for reading</span>
 
-            <h2>
-              My developer journey continues.
-            </h2>
+            <h2>My developer journey continues.</h2>
 
             <p>
               I continue to explore technology and
@@ -327,26 +286,9 @@ export default function DeveloperResearch() {
               to="/#research"
               className="research-footer-link"
             >
-              <ArrowLeft
-                size={18}
-                aria-hidden="true"
-              />
-
-              Back to my journey
+              <ArrowLeft size={18} aria-hidden="true" />
+              Back to research
             </Link>
-
-            <button
-              type="button"
-              className="research-top-button"
-              onClick={scrollToTop}
-            >
-              <ArrowUp
-                size={18}
-                aria-hidden="true"
-              />
-
-              Back to top
-            </button>
           </div>
         </footer>
       </div>

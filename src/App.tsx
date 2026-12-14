@@ -1,12 +1,15 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import AnimatedBackground from "./components/AnimatedBackground";
 import BackToTop from "./components/BackToTop";
 import CVRequestModal from "./components/CVRequestModal";
 import ScrollToSection from "./components/ScrollToSection";
 import HomePage from "./pages/HomePage";
-import ProjectDetails from "./pages/ProjectDetails";
+
+const ProjectDetails = lazy(
+  () => import("./pages/ProjectDetails")
+);
 
 const DeveloperResearch = lazy(
   () => import("./pages/DeveloperResearch")
@@ -30,8 +33,6 @@ function App() {
 
   return (
     <>
-      <ScrollToSection />
-
       <AnimatedBackground />
 
       <Navbar
@@ -39,7 +40,9 @@ function App() {
       />
 
       <main>
-        <Suspense fallback={<p>Loading...</p>}>
+        <Suspense fallback={<p role="status">Loading...</p>}>
+          <ScrollToSection />
+
           <Routes>
             <Route path="/" element={<HomePage />} />
 
@@ -51,6 +54,11 @@ function App() {
             <Route
               path="/developer-research"
               element={<DeveloperResearch />}
+            />
+
+            <Route
+              path="*"
+              element={<Navigate to="/" replace />}
             />
           </Routes>
         </Suspense>

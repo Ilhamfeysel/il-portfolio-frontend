@@ -89,7 +89,7 @@ function AIAssistant() {
   };
 
   return (
-    <section className="ai-section">
+    <section id="ai-assistant" className="ai-section">
       {/* AI Assistant Card */}
       <motion.div
         className="ai-card"
