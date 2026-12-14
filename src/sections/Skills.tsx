@@ -1,6 +1,6 @@
-import { motion } from "motion/react";
-import "./Skills.css";
-
+import { useState } from "react";
+import type { CSSProperties } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 import {
   FaJava,
@@ -20,6 +20,8 @@ import {
   SiPostman,
 } from "react-icons/si";
 
+import "./Skills.css";
+
 const skills = [
   { name: "Java", icon: FaJava },
   { name: "Spring Boot", icon: SiSpringboot },
@@ -36,14 +38,23 @@ const skills = [
 ];
 
 function Skills() {
+  const prefersReducedMotion = useReducedMotion();
+  const [isPaused, setIsPaused] = useState(false);
+
   return (
     <section className="skills-section" id="skills">
       <motion.div
         className="skills-heading"
-        initial={{ opacity: 0, y: 25 }}
+        initial={
+          prefersReducedMotion
+            ? false
+            : { opacity: 0, y: 25 }
+        }
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.6,
+        }}
       >
         <p className="section-label">TECH STACK</p>
 
@@ -56,21 +67,38 @@ function Skills() {
       </motion.div>
 
       <motion.div
-        className="skills-orbit"
-        initial={{ opacity: 0, scale: 0.9 }}
+        className={`skills-orbit${isPaused ? " orbit-paused" : ""}`}
+        initial={
+          prefersReducedMotion
+            ? false
+            : { opacity: 0, scale: 0.9 }
+        }
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.7,
+        }}
       >
-        <div className="orbit-circle orbit-circle-one" />
-        <div className="orbit-circle orbit-circle-two" />
+        <div
+          className="orbit-circle orbit-circle-one"
+          aria-hidden="true"
+        />
 
-        <div className="orbit-center">
+        <div
+          className="orbit-circle orbit-circle-two"
+          aria-hidden="true"
+        />
+
+        <div className="orbit-center" aria-hidden="true">
           <span>FULL</span>
           <strong>STACK</strong>
         </div>
 
-        <div className="orbit-track">
+        <div
+          className="orbit-track"
+          role="list"
+          aria-label="Technologies and tools"
+        >
           {skills.map((skill, index) => {
             const Icon = skill.icon;
 
@@ -78,13 +106,14 @@ function Skills() {
               <div
                 className="orbit-position"
                 key={skill.name}
+                role="listitem"
                 style={{
                   "--index": index,
                   "--total": skills.length,
-                } as React.CSSProperties}
+                } as CSSProperties}
               >
                 <div className="orbit-skill">
-                  <Icon />
+                  <Icon aria-hidden="true" />
                   <span>{skill.name}</span>
                 </div>
               </div>
@@ -92,6 +121,16 @@ function Skills() {
           })}
         </div>
       </motion.div>
+
+      {!prefersReducedMotion && (
+        <button
+          type="button"
+          className="orbit-toggle"
+          onClick={() => setIsPaused((previous) => !previous)}
+        >
+          {isPaused ? "Resume animation" : "Pause animation"}
+        </button>
+      )}
     </section>
   );
 }

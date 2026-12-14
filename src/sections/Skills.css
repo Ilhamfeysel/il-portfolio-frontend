@@ -1,6 +1,3 @@
-
-/* ===== SKILLS SECTION ===== */
-
 .skills-section {
   width: min(1180px, calc(100% - 48px));
   margin: 50px auto 0;
@@ -24,7 +21,7 @@
   line-height: 1.7;
 }
 
-/* ===== ORBIT CONTAINER ===== */
+/* Orbit container */
 
 .skills-orbit {
   --orbit-radius: 125px;
@@ -39,8 +36,6 @@
   aspect-ratio: 1;
   margin: 15px auto 0;
 }
-
-/* Orbit rings */
 
 .orbit-circle {
   position: absolute;
@@ -58,8 +53,6 @@
   width: 48%;
   height: 48%;
 }
-
-/* Rotating track */
 
 .orbit-track {
   position: absolute;
@@ -92,6 +85,7 @@
 
   width: 50px;
   height: 50px;
+
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 50%;
@@ -110,6 +104,7 @@
 
 .orbit-skill span {
   font-size: 7px;
+  text-align: center;
 }
 
 /* Center circle */
@@ -125,6 +120,7 @@
 
   width: 82px;
   height: 82px;
+
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 50%;
@@ -143,7 +139,7 @@
   font-weight: 500;
 }
 
-/* ===== ANIMATIONS ===== */
+/* Animation controls */
 
 @keyframes orbitRotate {
   to {
@@ -157,17 +153,48 @@
   }
 }
 
-.skills-orbit:hover .orbit-track,
-.skills-orbit:hover .orbit-skill {
+.orbit-paused .orbit-track,
+.orbit-paused .orbit-skill {
   animation-play-state: paused;
 }
 
-/* ===== MOBILE ===== */
+@media (hover: hover) {
+  .skills-orbit:hover .orbit-track,
+  .skills-orbit:hover .orbit-skill {
+    animation-play-state: paused;
+  }
+}
+
+.orbit-toggle {
+  display: block;
+  margin: 10px auto 0;
+  padding: 10px 16px;
+
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-soft);
+
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.orbit-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.orbit-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .skills-section {
     width: calc(100% - 36px);
-    margin-top: 100px auto 0;
+    margin-top: 50px;
     padding: 45px 0 60px;
   }
 
@@ -183,11 +210,39 @@
     --orbit-radius: 110px;
     width: 290px;
   }
+
+  .orbit-skill {
+    width: 46px;
+    height: 46px;
+  }
 }
+
+@media (max-width: 360px) {
+  .skills-orbit {
+    --orbit-radius: 100px;
+    width: 260px;
+  }
+
+  .orbit-skill {
+    width: 42px;
+    height: 42px;
+  }
+
+  .orbit-skill svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-track,
   .orbit-skill {
     animation: none;
+  }
+
+  .orbit-toggle {
+    display: none;
   }
 }
